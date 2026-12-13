@@ -18,6 +18,20 @@
   let vw = innerWidth;
   let vh = innerHeight;
 
+  /* ---------- Hintergrund-Video (eigene Fotos, lokal gehostet) ---------- */
+  $$('video[data-video]').forEach((v) => {
+    const base = v.dataset.video + (matchMedia('(max-aspect-ratio: 1/1)').matches ? '-hoch' : '-quer');
+    v.poster = base + '.jpg';
+    const saveData = navigator.connection && navigator.connection.saveData;
+    if (reduce || saveData) return;
+    v.src = base + (v.canPlayType('video/mp4; codecs="avc1.640028"') ? '.mp4' : '.webm');
+    v.addEventListener('playing', () => v.classList.add('is-ready'), { once: true });
+    let visible = false;
+    const sync = () => (visible && !document.hidden ? v.play().catch(() => {}) : v.pause());
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(v);
+    document.addEventListener('visibilitychange', sync);
+  });
+
   /* ---------- Text in Buchstaben / Wörter zerlegen ---------- */
   let charIndex = 0;
   $$('[data-split]').forEach((el) => {

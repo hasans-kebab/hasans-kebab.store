@@ -477,6 +477,14 @@ mark { background: none; color: inherit; }
 .blob--1 { width: 46vw; height: 46vw; background: var(--sauce); right: -10vw; top: 5vh; opacity: .35; animation: drift 16s ease-in-out infinite alternate; }
 .blob--2 { width: 30vw; height: 30vw; background: var(--fry); right: 18vw; bottom: -12vh; opacity: .18; animation: drift 12s ease-in-out infinite alternate-reverse; }
 .blob--3 { width: 34vw; height: 34vw; background: var(--teal); left: -12vw; top: 30vh; opacity: .35; animation: drift 18s ease-in-out infinite alternate; }
+.hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s var(--ease); filter: saturate(1.08) contrast(1.04); }
+.hero__video.is-ready { opacity: 1; }
+.hero__shade { position: absolute; inset: 0; background:
+  linear-gradient(90deg, rgba(14, 10, 7, .92) 0%, rgba(14, 10, 7, .78) 38%, rgba(14, 10, 7, .5) 70%, rgba(14, 10, 7, .62) 100%),
+  linear-gradient(180deg, rgba(14, 10, 7, .55) 0%, rgba(14, 10, 7, 0) 22%, rgba(14, 10, 7, 0) 70%, var(--bg) 100%); }
+@media (max-width: 899px) {
+  .hero__shade { background: linear-gradient(180deg, rgba(14, 10, 7, .8) 0%, rgba(14, 10, 7, .66) 45%, rgba(14, 10, 7, .78) 80%, var(--bg) 100%); }
+}
 @keyframes drift {
   from { transform: translate(0, 0) scale(1); }
   to { transform: translate(-6vw, 4vh) scale(1.15); }
@@ -582,7 +590,7 @@ html:not(.is-loaded) .hero__spit .spit__strip { animation-play-state: paused !im
   left: 0;
   width: 270.833%; /* drei Kacheln à 260 von 288 Einheiten */
   height: 100%;
-  background: url("../img/doener-fleisch.webp?v=12") 0 0 / 33.3333% 100% repeat-x;
+  background: url("../img/doener-fleisch.webp?v=13") 0 0 / 33.3333% 100% repeat-x;
   animation: spit-meat 10s linear infinite;
   animation-play-state: paused;
   will-change: transform;
