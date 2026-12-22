@@ -13,15 +13,18 @@
   <meta property="og:description" content="Hasans Döner · Pizza · Kebab in Bad Schussenried: Döner, Pom Döner, Dürüm, Lahmacun, Pide und Pizza – frisch vom Spieß, täglich 11–22 Uhr. Zeppelinstraße 8.">
   <meta property="og:image" content="assets/img/og-pom-doener.jpg">
   <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=14">
-  <link rel="preload" href="assets/img/doener-fleisch.webp?v=14" as="image" type="image/webp">
-  <script>try { if (sessionStorage.getItem('intro')) document.documentElement.classList.add('intro-seen'); else sessionStorage.setItem('intro', '1'); } catch (e) { document.documentElement.classList.add('intro-seen'); }</script>
+  <link rel="stylesheet" href="assets/css/style.css?v=15">
+  <link rel="preload" href="assets/img/doener-fleisch.webp?v=15" as="image" type="image/webp">
+  <script>
+    /* Intro nur beim Reinkommen, nicht beim Weiterklicken, Neuladen oder Zurückblättern (es wird nichts gespeichert) */
+    if (document.referrer.startsWith(location.origin) || (performance.getEntriesByType('navigation')[0] || {}).type !== 'navigate') document.documentElement.classList.add('intro-seen');
+  </script>
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 <body class="page-home">
 
   <div class="intro" aria-hidden="true">
-    <img class="intro__img" src="assets/img/doener-teller-md.webp" srcset="assets/img/doener-teller-sm.webp 640w, assets/img/doener-teller-md.webp 960w, assets/img/doener-teller.webp 1202w" sizes="100vw" alt="" fetchpriority="high">
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/img/intro-hoch.webp"><img class="intro__img" src="assets/img/intro-quer.webp" alt="" fetchpriority="high"></picture>
     <span class="intro__shade"></span>
     <div class="intro__inner">
       <div class="intro__word"><span>HASANS</span></div>
@@ -77,8 +80,8 @@
   <main id="top">
     <!-- HERO -->
     <section class="hero" id="inhalt" aria-labelledby="hero-title">
-      <div class="hero__media" style="background-image:url('assets/video/hero-quer.jpg')" aria-hidden="true">
-        <video class="hero__video" muted playsinline loop preload="none" data-video="assets/video/hero" tabindex="-1"></video>
+      <div class="hero__media" style="background-image:url('assets/video/start-quer.jpg')" aria-hidden="true">
+        <video class="hero__video" muted playsinline loop preload="none" data-video="assets/video/start" tabindex="-1"></video>
         <span class="hero__shade"></span>
       </div>
       <div class="wrap hero__content">
@@ -466,8 +469,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/common.js?v=14" defer></script>
-  <script src="assets/js/main.js?v=14" defer></script>
+  <script src="assets/js/common.js?v=15" defer></script>
+  <script src="assets/js/main.js?v=15" defer></script>
 <script src="feiertage.js" defer></script>
 </body>
 </html>
