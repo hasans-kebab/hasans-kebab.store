@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Hasans Kebab in Bad Schussenried: Döner, Pizza und mehr</title>
   <meta name="description" content="Döner, Pom Döner, Dürüm, Lahmacun, Pide und Pizza in Bad Schussenried. Frisch vom Spieß, täglich 11 bis 22 Uhr, Zeppelinstraße 8.">
-  <meta name="theme-color" content="#f2f2f1">
+  <meta name="theme-color" content="#ff5a1f">
   <link rel="canonical" href="https://hasans-kebab.store/">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
@@ -23,7 +23,7 @@
     if (document.referrer.startsWith(location.origin) || (performance.getEntriesByType('navigation')[0] || {}).type !== 'navigate' || location.hash) document.documentElement.classList.add('intro-seen');</script>
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
-<body class="page-home">
+<body class="page-home" data-welt="teller">
 
   <div class="intro" aria-hidden="true">
     <img class="intro__img" src="assets/img/doener-teller-md.webp" srcset="assets/img/doener-teller-sm.webp 640w, assets/img/doener-teller-md.webp 960w, assets/img/doener-teller.webp 1202w" sizes="100vw" alt="">
@@ -60,7 +60,7 @@
     <p class="mobile-menu__foot">Zeppelinstraße 8, 88427 Bad Schussenried<br>Täglich 11:00–22:00 Uhr<br><a href="tel:+497583926440">07583 926440</a></p>
   </div>
 
-  <nav class="schnell zone-kopf" aria-label="Schnellzugriff">
+  <nav class="schnell zone-leiste" aria-label="Schnellzugriff">
     <a href="speisekarte.html">Speisekarte</a>
     <a href="tel:+497583926440"><svg class="ico" aria-hidden="true"><use href="#l-phone"/></svg>Anrufen</a>
     <a href="https://www.google.com/maps/search/?api=1&amp;query=D%C3%B6ner-Pizza-Kebab+Hasans%2C+Zeppelinstra%C3%9Fe+8%2C+88427+Bad+Schussenried" target="_blank" rel="noopener">Route</a>
@@ -69,10 +69,22 @@
   <main id="top">
     <section class="hero zone-kopf" id="inhalt" aria-labelledby="hero-titel">
       <div class="hero__buehne">
-        <div class="hero__dish hero__dish--teller ist-aktiv"><img src="assets/img/frei-teller.webp" srcset="assets/img/frei-teller-sm.webp 620w, assets/img/frei-teller.webp 1100w" sizes="(min-width: 900px) 58vw, 110vw" width="1100" height="889" alt="Döner Teller auf der Silberplatte mit Gravur „Hasan Kebap“: Fleisch vom Spieß, Salat, Tomaten, rote Zwiebeln, Rucola und Soßen" fetchpriority="high"></div>
-        <div class="hero__dish hero__dish--doener" aria-hidden="true"><img src="assets/img/frei-doener.webp" srcset="assets/img/frei-doener-sm.webp 620w, assets/img/frei-doener.webp 781w" sizes="(min-width: 900px) 58vw, 110vw" width="781" height="1140" alt="Döner im Fladenbrot mit Fleisch, Mais, Schafskäse, Salat und Soßen" decoding="async"></div>
-        <div class="hero__dish hero__dish--lahmacun" aria-hidden="true"><img src="assets/img/frei-lahmacun.webp" srcset="assets/img/frei-lahmacun-sm.webp 620w, assets/img/frei-lahmacun.webp 1100w" sizes="(min-width: 900px) 58vw, 110vw" width="1100" height="971" alt="Lahmacun Spezial mit Drehspieß-Fleisch, Tomaten, Mais, Gurke und Rucola" decoding="async"></div>
-        <div class="hero__dish hero__dish--box" aria-hidden="true"><img src="assets/img/frei-box.webp" srcset="assets/img/frei-box-sm.webp 620w, assets/img/frei-box.webp 1033w" sizes="(min-width: 900px) 58vw, 110vw" width="1033" height="971" alt="Döner Box mit Fleisch, Mais und Soße, daneben eine Dose Uludağ" decoding="async"></div>
+        <div class="hero__dish hero__dish--teller ist-aktiv">
+          <p class="wort" style="--gr:27.8vw;--grm:27.4vw" aria-hidden="true"><span>Teller</span></p>
+          <span class="essen"><img src="assets/img/frei-teller.webp" srcset="assets/img/frei-teller-sm.webp 620w, assets/img/frei-teller.webp 1100w" sizes="(min-width: 900px) 60vw, 110vw" width="1100" height="889" alt="Döner Teller auf der Silberplatte mit Gravur „Hasan Kebap“: Fleisch vom Spieß, Salat, Tomaten, rote Zwiebeln, Rucola und Soßen" fetchpriority="high"></span>
+        </div>
+        <div class="hero__dish hero__dish--doener" aria-hidden="true">
+          <p class="wort" style="--gr:25.4vw;--grm:25vw" aria-hidden="true"><span>Döner</span></p>
+          <span class="essen"><img src="assets/img/frei-doener.webp" srcset="assets/img/frei-doener-sm.webp 620w, assets/img/frei-doener.webp 781w" sizes="(min-width: 900px) 60vw, 110vw" width="781" height="1140" alt="Döner im Fladenbrot mit Fleisch, Mais, Schafskäse, Salat und Soßen" decoding="async"></span>
+        </div>
+        <div class="hero__dish hero__dish--lahmacun" aria-hidden="true">
+          <p class="wort" style="--gr:19.6vw;--grm:19.2vw;--br:84%" aria-hidden="true"><span>Lahmacun</span></p>
+          <span class="essen dreht"><img src="assets/img/frei-lahmacun.webp" srcset="assets/img/frei-lahmacun-sm.webp 620w, assets/img/frei-lahmacun.webp 1100w" sizes="(min-width: 900px) 60vw, 110vw" width="1100" height="971" alt="Lahmacun Spezial mit Drehspieß-Fleisch, Tomaten, Mais, Gurke und Rucola" decoding="async"></span>
+        </div>
+        <div class="hero__dish hero__dish--box" aria-hidden="true">
+          <p class="wort" style="--gr:30vw;--grm:38vw" aria-hidden="true"><span>Box</span></p>
+          <span class="essen"><img src="assets/img/frei-box.webp" srcset="assets/img/frei-box-sm.webp 620w, assets/img/frei-box.webp 1033w" sizes="(min-width: 900px) 60vw, 110vw" width="1033" height="971" alt="Döner Box mit Fleisch, Mais und Soße, daneben eine Dose Uludağ" decoding="async"></span>
+        </div>
       </div>
       <div class="wrap hero__inner">
         <div class="hero__text">
@@ -86,10 +98,10 @@
       </div>
       <div class="hero__leiste">
         <div class="wrap hero__tabs" role="group" aria-label="Gerichte durchblättern">
-          <button class="hero__tab" type="button" aria-pressed="true" aria-label="Döner Teller, 13,00 € zeigen"><i></i><b>Döner Teller</b><span>13,00 €</span></button>
-          <button class="hero__tab" type="button" aria-pressed="false" aria-label="Döner, ab 8,00 € zeigen"><i></i><b>Döner</b><span>ab 8,00 €</span></button>
-          <button class="hero__tab" type="button" aria-pressed="false" aria-label="Lahmacun Spezial, 9,50 € zeigen"><i></i><b>Lahmacun Spezial</b><span>9,50 €</span></button>
-          <button class="hero__tab" type="button" aria-pressed="false" aria-label="Döner Box, 8,00 € zeigen"><i></i><b>Döner Box</b><span>8,00 €</span></button>
+          <button class="hero__tab" type="button" data-welt="teller" aria-pressed="true" aria-label="Döner Teller, 13,00 € zeigen"><i></i><b>Döner Teller</b><span>13,00 €</span></button>
+          <button class="hero__tab" type="button" data-welt="doener" aria-pressed="false" aria-label="Döner, ab 8,00 € zeigen"><i></i><b>Döner</b><span>ab 8,00 €</span></button>
+          <button class="hero__tab" type="button" data-welt="lahmacun" aria-pressed="false" aria-label="Lahmacun Spezial, 9,50 € zeigen"><i></i><b>Lahmacun Spezial</b><span>9,50 €</span></button>
+          <button class="hero__tab" type="button" data-welt="box" aria-pressed="false" aria-label="Döner Box, 8,00 € zeigen"><i></i><b>Döner Box</b><span>8,00 €</span></button>
           <button class="hero__pause" type="button" aria-label="Wechsel anhalten"><svg class="aus" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg><svg class="an" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6a.6.6 0 0 0 .9.5l9.4-5.8a.6.6 0 0 0 0-1L4.9 1.7a.6.6 0 0 0-.9.5z"/></svg></button>
         </div>
       </div>
@@ -110,43 +122,43 @@
           <a class="text-link" href="speisekarte.html">Zur ganzen Speisekarte</a>
         </header>
         <div class="kacheln">
-          <article class="kachel kachel--doener  kachel--7">
+          <article class="kachel kachel--doener w-doener kachel--7">
             <div class="kachel__zeile"><h3><a href="speisekarte.html#kat-doener">Döner</a></h3><p class="kachel__preis">ab 8,00 €</p></div>
             <p class="kachel__text">Getoastetes Fladenbrot, saftiges Fleisch vom Spieß, Salat, Mais, Schafskäse und Soßen.</p>
             <p class="kachel__allergene">Allergene: <abbr title="Glutenhaltiges Getreide">A</abbr>, <abbr title="Eier">C</abbr>, <abbr title="Soja">F</abbr>, <abbr title="Milch und Laktose">G</abbr></p>
-            <img src="assets/img/frei-doener.webp" srcset="assets/img/frei-doener-sm.webp 620w, assets/img/frei-doener.webp 781w" sizes="(min-width: 1080px) 50vw, 100vw" width="781" height="1140" alt="Döner im Fladenbrot mit Fleisch, Mais, Schafskäse, Salat und Soßen" loading="lazy" decoding="async">
+            <span class="essen"><img src="assets/img/frei-doener.webp" srcset="assets/img/frei-doener-sm.webp 620w, assets/img/frei-doener.webp 781w" sizes="(min-width: 1080px) 50vw, 100vw" width="781" height="1140" alt="Döner im Fladenbrot mit Fleisch, Mais, Schafskäse, Salat und Soßen" loading="lazy" decoding="async"></span>
           </article>
-          <article class="kachel kachel--teller  kachel--5">
+          <article class="kachel kachel--teller w-teller kachel--5">
             <div class="kachel__zeile"><h3><a href="speisekarte.html#kat-teller">Döner Teller</a></h3><p class="kachel__preis">13,00 €</p></div>
             <p class="kachel__text">Wahlweise mit Reis, Pommes oder Salat und Soße.</p>
             <p class="kachel__allergene">Allergene: <abbr title="Glutenhaltiges Getreide">A</abbr>, <abbr title="Eier">C</abbr>, <abbr title="Soja">F</abbr>, <abbr title="Milch und Laktose">G</abbr></p>
-            <img src="assets/img/frei-teller.webp" srcset="assets/img/frei-teller-sm.webp 620w, assets/img/frei-teller.webp 1100w" sizes="(min-width: 1080px) 50vw, 100vw" width="1100" height="889" alt="Döner Teller auf der Silberplatte mit Gravur „Hasan Kebap“: Fleisch vom Spieß, Salat, Tomaten, rote Zwiebeln, Rucola und Soßen" loading="lazy" decoding="async">
+            <span class="essen"><img src="assets/img/frei-teller.webp" srcset="assets/img/frei-teller-sm.webp 620w, assets/img/frei-teller.webp 1100w" sizes="(min-width: 1080px) 50vw, 100vw" width="1100" height="889" alt="Döner Teller auf der Silberplatte mit Gravur „Hasan Kebap“: Fleisch vom Spieß, Salat, Tomaten, rote Zwiebeln, Rucola und Soßen" loading="lazy" decoding="async"></span>
           </article>
-          <article class="kachel kachel--lahmacun ">
+          <article class="kachel kachel--lahmacun w-lahmacun">
             <div class="kachel__zeile"><h3><a href="speisekarte.html#kat-lahmacun">Lahmacun Spezial</a></h3><p class="kachel__preis">9,50 €</p></div>
             <p class="kachel__text">Mit Drehspieß, Salat und Soße. Klassisch nur mit Salat und Soße ab 7,50 €.</p>
             <p class="kachel__allergene">Allergene: <abbr title="Glutenhaltiges Getreide">A</abbr>, <abbr title="Eier">C</abbr>, <abbr title="Soja">F</abbr>, <abbr title="Milch und Laktose">G</abbr></p>
-            <img src="assets/img/frei-lahmacun.webp" srcset="assets/img/frei-lahmacun-sm.webp 620w, assets/img/frei-lahmacun.webp 1100w" sizes="(min-width: 1080px) 32vw, (min-width: 640px) 50vw, 90vw" width="1100" height="971" alt="Lahmacun Spezial mit Drehspieß-Fleisch, Tomaten, Mais, Gurke und Rucola" loading="lazy" decoding="async">
+            <span class="essen dreht"><img src="assets/img/frei-lahmacun.webp" srcset="assets/img/frei-lahmacun-sm.webp 620w, assets/img/frei-lahmacun.webp 1100w" sizes="(min-width: 1080px) 32vw, (min-width: 640px) 50vw, 90vw" width="1100" height="971" alt="Lahmacun Spezial mit Drehspieß-Fleisch, Tomaten, Mais, Gurke und Rucola" loading="lazy" decoding="async"></span>
           </article>
-          <article class="kachel kachel--duerum ">
+          <article class="kachel kachel--duerum w-duerum">
             <div class="kachel__zeile"><h3><a href="speisekarte.html#kat-duerum">Dürüm</a></h3><p class="kachel__preis">9,00 €</p></div>
             <p class="kachel__text">Fleisch, Salat und Soße im dünnen Fladen gerollt. Perfekt für unterwegs.</p>
             <p class="kachel__allergene">Allergene: <abbr title="Glutenhaltiges Getreide">A</abbr>, <abbr title="Eier">C</abbr>, <abbr title="Soja">F</abbr>, <abbr title="Milch und Laktose">G</abbr></p>
-            <img src="assets/img/frei-duerum.webp" srcset="assets/img/frei-duerum-sm.webp 620w, assets/img/frei-duerum.webp 1100w" sizes="(min-width: 1080px) 32vw, (min-width: 640px) 50vw, 90vw" width="1100" height="1103" alt="Zwei Hälften eines Dürüms in Alufolie" loading="lazy" decoding="async">
+            <span class="essen"><img src="assets/img/frei-duerum.webp" srcset="assets/img/frei-duerum-sm.webp 620w, assets/img/frei-duerum.webp 1100w" sizes="(min-width: 1080px) 32vw, (min-width: 640px) 50vw, 90vw" width="1100" height="1103" alt="Zwei Hälften eines Dürüms in Alufolie" loading="lazy" decoding="async"></span>
           </article>
-          <article class="kachel kachel--box ">
+          <article class="kachel kachel--box w-box">
             <div class="kachel__zeile"><h3><a href="speisekarte.html#kat-box">Döner Box</a></h3><p class="kachel__preis">8,00 €</p></div>
             <p class="kachel__text">Drehspieß mit Pommes in der Box, zum Mitnehmen.</p>
             <p class="kachel__allergene">Allergene: <abbr title="Glutenhaltiges Getreide">A</abbr>, <abbr title="Eier">C</abbr>, <abbr title="Soja">F</abbr>, <abbr title="Milch und Laktose">G</abbr></p>
-            <img src="assets/img/frei-box.webp" srcset="assets/img/frei-box-sm.webp 620w, assets/img/frei-box.webp 1033w" sizes="(min-width: 1080px) 32vw, (min-width: 640px) 50vw, 90vw" width="1033" height="971" alt="Döner Box mit Fleisch, Mais und Soße, daneben eine Dose Uludağ" loading="lazy" decoding="async">
+            <span class="essen"><img src="assets/img/frei-box.webp" srcset="assets/img/frei-box-sm.webp 620w, assets/img/frei-box.webp 1033w" sizes="(min-width: 1080px) 32vw, (min-width: 640px) 50vw, 90vw" width="1033" height="971" alt="Döner Box mit Fleisch, Mais und Soße, daneben eine Dose Uludağ" loading="lazy" decoding="async"></span>
           </article>
-          <article class="kachel kachel--pizza  kachel--7">
+          <article class="kachel kachel--pizza w-pizza kachel--7">
             <div class="kachel__zeile"><h3><a href="speisekarte.html#kat-pizza">Döner Pizza</a></h3><p class="kachel__preis">10,50 €</p></div>
             <p class="kachel__text">Aus dem Steinofen: Tomatensoße, Käse und Drehspieß, dazu scharfe Soße.</p>
             <p class="kachel__allergene">Allergene: <abbr title="Glutenhaltiges Getreide">A</abbr>, <abbr title="Eier">C</abbr>, <abbr title="Soja">F</abbr>, <abbr title="Milch und Laktose">G</abbr></p>
-            <img src="assets/img/frei-pizza.webp" srcset="assets/img/frei-pizza-sm.webp 620w, assets/img/frei-pizza.webp 992w" sizes="(min-width: 1080px) 50vw, 100vw" width="992" height="907" alt="Döner Pizza mit Käse, Drehspieß-Fleisch und scharfer Soße" loading="lazy" decoding="async">
+            <span class="essen dreht"><img src="assets/img/frei-pizza.webp" srcset="assets/img/frei-pizza-sm.webp 620w, assets/img/frei-pizza.webp 992w" sizes="(min-width: 1080px) 50vw, 100vw" width="992" height="907" alt="Döner Pizza mit Käse, Drehspieß-Fleisch und scharfer Soße" loading="lazy" decoding="async"></span>
           </article>
-          <article class="kachel kachel--veg k-nacht kachel--5">
+          <article class="kachel kachel--veg w-veg kachel--5">
             <h3><a href="speisekarte.html#suche=vegetarisch">Auch ohne Fleisch</a></h3>
             <div><p class="kachel__text">Falafel im Fladenbrot, im Rollteig oder als Teller, Halloumi mit gegrilltem Käse oder Dürüm vegetarisch. Immer mit Salat und Soße.</p><p class="kachel__preis">ab 8,00 €</p></div>
           </article>
@@ -155,8 +167,17 @@
     </section>
 
     <section class="pom" id="pom-doener" aria-labelledby="pom-titel">
+      <div class="pom__bild">
+        <img src="assets/img/frei-pom.webp" srcset="assets/img/frei-pom-sm.webp 620w, assets/img/frei-pom.webp 1090w" sizes="(min-width: 900px) 47vw, 94vw" width="1090" height="1251" alt="Pom Döner: Döner im Fladenbrot, randvoll mit Pommes" loading="lazy" decoding="async">
+        <img class="pommes" src="assets/img/frei-pommes1.webp" alt="" width="420" height="89" style="--x:34%;--y:30%;--b:38%;--r:4deg;--d:.05s">
+        <img class="pommes" src="assets/img/frei-pommes3.webp" alt="" width="258" height="266" style="--x:52%;--y:22%;--b:24%;--r:18deg;--d:.32s">
+        <img class="pommes" src="assets/img/frei-pommes5.webp" alt="" width="162" height="330" style="--x:30%;--y:36%;--b:15%;--r:64deg;--d:.2s">
+        <img class="pommes" src="assets/img/frei-pommes4.webp" alt="" width="357" height="376" style="--x:20%;--y:18%;--b:32%;--r:-12deg;--d:.5s">
+        <img class="pommes" src="assets/img/frei-pommes1.webp" alt="" width="420" height="89" style="--x:44%;--y:43%;--b:36%;--r:-24deg;--d:.66s">
+        <img class="pommes" src="assets/img/frei-pommes3.webp" alt="" width="258" height="266" style="--x:14%;--y:38%;--b:23%;--r:52deg;--d:.8s">
+        <img class="pommes" src="assets/img/frei-pommes5.webp" alt="" width="162" height="330" style="--x:66%;--y:31%;--b:15%;--r:-18deg;--d:.95s">
+      </div>
       <div class="wrap">
-        <div class="pom__bild"><img src="assets/img/frei-pom.webp" srcset="assets/img/frei-pom-sm.webp 620w, assets/img/frei-pom.webp 1090w" sizes="(min-width: 900px) 50vw, 90vw" width="1090" height="1251" alt="Pom Döner: Döner im Fladenbrot, randvoll mit Pommes" loading="lazy" decoding="async"></div>
         <div class="pom__text">
           <h2 id="pom-titel">Bei uns liegen die Pommes nicht daneben. <em>Sie kommen rein.</em></h2>
           <p>Das ist der Pom Döner, unsere Hausspezialität: getoastetes Fladenbrot, saftiges Fleisch frisch vom Spieß, knackiger Salat, Tomaten, Mais und Schafskäse. Soße cremig-weiß oder scharf-rot, ganz wie du magst. Und dann die knusprigen Pommes. Deckel drauf, fertig.</p>

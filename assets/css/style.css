@@ -1,5 +1,5 @@
 /* Hasans Kebab – Stylesheet
-   Farben: Grau, Schwarz, Orange. Alle Töne stehen oben in :root.
+   Jedes Gericht hat seine eigene Farbe, alle Töne stehen oben in :root.
    Schrift: Archivo, lokal gehostet, keine externen Anfragen. */
 
 @view-transition { navigation: auto; }
@@ -17,12 +17,13 @@
 
 /* ---------- Tokens ---------- */
 :root {
-  /* Farbwelt: helles Grau, Schwarz und ein kräftiges Orange. Die Farbe bringt das Essen. */
+  /* Jedes Gericht hat seine Farbe. Der Kopf der Startseite wechselt mit (data-welt am body). */
+  --w-teller: #ff5a1f; --w-doener: #c5b4ff; --w-lahmacun: #8fd3ff; --w-box: #ffb3d6; --w-duerum: #ffd84d; --w-pizza: #111; --w-veg: #cdf25a; --w-pom: #5636f0;
   --a: #ff4d14;          /* Akzent */
   --a-hover: #ff6a38;
   --auf-a: #111;         /* Schrift auf dem Akzent */
   --a-schrift: #c23200;  /* Akzent als kleine Schrift auf Weiß */
-  --kopf-g: #f2f2f1; --kopf-t: #111; --kopf-t2: #5b5b59; --kopf-l: rgba(17, 17, 17, .14); --kopf-f: #e4e4e2;
+  --kopf-g: #f2f2f1; --kopf-t: #111; --kopf-t2: rgba(17, 17, 17, .78); --kopf-l: rgba(17, 17, 17, .22); --kopf-f: rgba(17, 17, 17, .1);
   --nacht-g: #111; --nacht-t: #fff; --nacht-t2: #b3b3b0; --nacht-l: rgba(255, 255, 255, .17); --nacht-f: #262625;
   --g: #fff; --t: #111; --t2: #5b5b59; --l: #dededc; --f: #f2f2f1;
   --kachel: #f2f2f1;
@@ -60,8 +61,14 @@ button, input { font: inherit; color: inherit; }
 .skip { color: var(--auf-a); }
 .skip:focus { top: 12px; }
 .wrap { width: 100%; max-width: calc(var(--maxw) + 2 * var(--pad)); margin: 0 auto; padding: 0 var(--pad); }
-.zone-kopf { --g: var(--kopf-g); --t: var(--kopf-t); --t2: var(--kopf-t2); --l: var(--kopf-l); --f: var(--kopf-f); }
+.page-home, [data-welt="teller"] { --kopf-g: var(--w-teller); }
+[data-welt="doener"] { --kopf-g: var(--w-doener); }
+[data-welt="lahmacun"] { --kopf-g: var(--w-lahmacun); }
+[data-welt="box"] { --kopf-g: var(--w-box); }
+.page-karte { --kopf-g: var(--w-teller); }
+.zone-kopf { --a: #111; --auf-a: #fff; --a-hover: #333; --g: var(--kopf-g); --t: var(--kopf-t); --t2: var(--kopf-t2); --l: var(--kopf-l); --f: var(--kopf-f); }
 .zone-nacht { --g: var(--nacht-g); --t: var(--nacht-t); --t2: var(--nacht-t2); --l: var(--nacht-l); --f: var(--nacht-f); --schatten: rgba(0, 0, 0, .5); }
+.zone-leiste { background: #fff; color: #111; }
 .zone-kopf, .zone-nacht { background: var(--g); color: var(--t); }
 .h2 { font-size: clamp(2.2rem, 4.6vw, 4.2rem); }
 .text { color: var(--t2); font-size: clamp(1.0625rem, 1.25vw, 1.2rem); max-width: 54ch; }
@@ -90,7 +97,7 @@ button, input { font: inherit; color: inherit; }
 .is-open-now .wenn-zu { display: none; }
 
 /* ---------- Kopfzeile ---------- */
-.nav { position: sticky; top: 0; z-index: 50; height: var(--nav-h); background: var(--g); color: var(--t); transition: transform .45s var(--ease); }
+.nav { position: sticky; top: 0; z-index: 50; height: var(--nav-h); background: var(--g); color: var(--t); transition: transform .45s var(--ease), background-color .7s; }
 .nav .wrap { height: 100%; display: flex; align-items: center; gap: 36px; }
 .nav.is-hidden { transform: translateY(-101%); }
 .logo { display: inline-flex; align-items: center; gap: 12px; flex: none; }
@@ -131,26 +138,42 @@ button, input { font: inherit; color: inherit; }
 @keyframes intro-wort { from { transform: translateY(104%); } }
 @keyframes intro-weg { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
 
-/* ---------- Hero ---------- */
-.hero { position: relative; overflow: hidden; display: grid; grid-template-rows: 1fr auto; min-height: clamp(600px, calc(100svh - var(--nav-h)), 900px); }
-.hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); align-items: center; padding-block: clamp(28px, 4vw, 56px); }
-.hero__text { position: relative; z-index: 3; display: grid; justify-items: start; gap: 26px; }
-.hero h1 { font-size: clamp(2.85rem, 5.9vw, 6.1rem); line-height: .97; letter-spacing: -.05em; }
-.hero__lead { color: var(--t2); font-size: clamp(1.1rem, 1.4vw, 1.3rem); max-width: 34ch; }
-.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
-.hero__buehne { position: absolute; z-index: 1; right: 0; top: 0; bottom: 118px; width: 58%; pointer-events: none; }
-.hero__dish { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; opacity: 0; transform: translateX(16%) rotate(12deg); transition: opacity .35s, transform .7s cubic-bezier(.5, 0, .75, 0); }
-.hero__dish img { width: auto; max-width: 100%; max-height: 100%; filter: drop-shadow(0 34px 30px var(--schatten)); }
-.hero__dish.ist-aktiv { opacity: 1; transform: none; transition: opacity .5s .12s, transform 1.1s var(--ease) .12s; }
-.js .hero:not(.ist-bereit) .hero__dish { opacity: 0; transform: translateX(16%) rotate(12deg); }
-.hero__dish--teller img { width: 104%; max-width: none; margin-right: -5%; transform: rotate(-5deg); }
-.hero__dish--doener img { height: 104%; max-height: none; }
-.hero__dish--lahmacun img { width: 88%; margin-right: 2%; }
-.hero__dish--box img { width: 84%; margin-right: 6%; }
+/* ---------- Hero: Gerichtname riesig, davor das Essen ---------- */
+.hero { position: relative; overflow: hidden; display: grid; grid-template-rows: 1fr auto; min-height: clamp(620px, calc(100svh - var(--nav-h)), 940px); transition: background-color .7s; }
+.hero__inner { display: flex; align-items: flex-end; padding-block: clamp(20px, 2.6vw, 40px); }
+.hero .wrap, .nav .wrap { max-width: none; }
+.hero__text { position: relative; z-index: 3; display: grid; justify-items: start; gap: 18px; max-width: 520px; }
+.hero h1 { font-size: clamp(2.1rem, 3.5vw, 3.6rem); line-height: 1; letter-spacing: -.045em; }
+.hero__lead { color: var(--t2); font-size: clamp(1.0625rem, 1.25vw, 1.2rem); max-width: 36ch; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+.hero__buehne { position: absolute; z-index: 1; inset: 0 0 104px; pointer-events: none; }
+.hero__dish { position: absolute; inset: 0; visibility: hidden; transition: visibility 0s .5s; }
+.hero__dish.ist-aktiv { visibility: visible; transition-delay: 0s; }
+.wort { position: absolute; left: 0; right: 0; top: 0; overflow: hidden; padding: 0 0 .04em calc(var(--pad) - .045em); font-size: min(var(--gr), max(150px, calc((100svh - 518px) * 1.08))); font-weight: 900; font-stretch: var(--br, 125%); line-height: .92; letter-spacing: -.055em; color: #fff; white-space: nowrap; }
+.wort span { display: block; transform: translateY(105%); transition: transform .26s cubic-bezier(.6, 0, .9, .4); }
+.ist-aktiv .wort span { transform: none; transition: transform .85s var(--ease) .26s; }
+.essen { display: block; }
+.hero .essen { position: absolute; right: 0; opacity: 0; transform: translateX(24%) rotate(16deg); transition: opacity .3s, transform .5s cubic-bezier(.5, 0, .75, 0); }
+.hero .ist-aktiv .essen { opacity: 1; transform: none; transition: opacity .4s .15s, transform 1.15s var(--ease) .15s; }
+.js .hero:not(.ist-bereit) .wort span { transform: translateY(105%); }
+.js .hero:not(.ist-bereit) .essen { opacity: 0; transform: translateX(24%) rotate(16deg); }
+.essen img { display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 26px var(--schatten)); }
+.hero__dish--teller .essen { width: min(53vw, 84svh); right: -3vw; bottom: -3%; }
+.hero__dish--teller img { transform: rotate(-4deg); }
+.hero__dish--doener .essen { width: min(33vw, 53svh); bottom: -5%; }
+.hero__dish--lahmacun .essen { width: min(45vw, 74svh); right: 4vw; bottom: 1%; }
+.hero__dish--box .essen { width: min(44vw, 73svh); right: 5vw; bottom: 0; }
+/* Runde Gerichte drehen sich. Der Schatten ist hier ein fertiger Verlauf, das bleibt auf Handys flüssig */
+.dreht img { filter: none; }
+.dreht::before { content: ""; position: absolute; inset: 5% -1% -9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(17, 17, 17, .42) 72%, transparent); }
+.dreht img { position: relative; }
+@keyframes drehen { to { rotate: 360deg; } }
+.hero.laeuft .ist-aktiv .dreht img { animation: drehen 70s linear infinite; }
+.hero.pausiert .dreht img, .hero.ausserhalb .dreht img { animation-play-state: paused !important; }
 .hero__leiste { position: relative; z-index: 3; }
 .hero__tabs { display: grid; grid-template-columns: repeat(4, 1fr) auto; border-top: 1px solid var(--l); }
 .hero__tab { position: relative; display: grid; gap: 1px; padding: 22px 16px 26px 0; border: 0; background: none; text-align: left; cursor: pointer; color: var(--t2); transition: color .2s; }
-.hero__tab b { font-weight: 650; font-size: 1.125rem; letter-spacing: -.015em; }
+.hero__tab b { font-weight: 680; font-size: 1.125rem; letter-spacing: -.015em; }
 .hero__tab span { font-variant-numeric: tabular-nums; }
 .hero__tab:hover, .hero__tab[aria-pressed="true"] { color: var(--t); }
 .hero__tab i { position: absolute; left: 0; right: 16px; top: -2px; height: 3px; background: var(--a); transform: scaleX(0); transform-origin: 0 50%; }
@@ -167,6 +190,7 @@ button, input { font: inherit; color: inherit; }
 
 /* ---------- Eckdaten ---------- */
 .eckdaten { font-weight: 620; }
+.page-home .eckdaten a { text-decoration-color: rgba(255, 255, 255, .5); }
 .eckdaten .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; min-height: 66px; padding-block: 14px; }
 .eckdaten a { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1.5px; text-decoration-color: var(--a); }
 
@@ -185,20 +209,27 @@ button, input { font: inherit; color: inherit; }
 .kachel__preis { font-weight: 720; font-size: clamp(1.2rem, 1.6vw, 1.5rem); letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .kachel__text { margin-top: 10px; max-width: 34ch; font-size: 1rem; line-height: 1.45; opacity: .86; }
 .kachel__allergene { margin-top: 8px; font-size: .84rem; opacity: .86; }
-.kachel img { position: absolute; z-index: -1; max-width: none; filter: drop-shadow(0 20px 18px var(--schatten)); transition: transform .7s var(--ease); }
-.kachel:hover img { transform: scale(1.035) rotate(-1.2deg); }
-.kachel { background: var(--kachel); }
-.k-akzent { background: var(--a); color: var(--auf-a); }
-.k-nacht { background: #111; color: #fff; }
-.k-nacht h3 a:focus-visible::after { outline-color: var(--a); }
-.kachel--doener img { right: 0; bottom: -9%; height: 98%; width: auto; transform-origin: 100% 70%; }
+.kachel .essen { position: absolute; z-index: -1; transition: transform .7s var(--ease); }
+.kachel .essen img { max-width: none; filter: drop-shadow(0 20px 18px var(--schatten)); }
+.kachel .dreht img { filter: none; }
+.kachel:hover .essen { transform: scale(1.04) rotate(-1.5deg); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .kachel .dreht img { animation: rollen linear both; animation-timeline: view(); }
+  }
+}
+@keyframes rollen { from { rotate: -110deg; } to { rotate: 110deg; } }
+.w-teller { background: var(--w-teller); } .w-doener { background: var(--w-doener); } .w-lahmacun { background: var(--w-lahmacun); } .w-box { background: var(--w-box); }
+.w-duerum { background: var(--w-duerum); } .w-veg { background: var(--w-veg); } .w-pizza { background: var(--w-pizza); color: #fff; }
+.w-pizza h3 a:focus-visible::after { outline-color: #fff; }
+.kachel--doener .essen { right: 0; bottom: -12%; width: 45%; transform-origin: 100% 70%; }
 .kachel--doener .kachel__zeile { justify-content: flex-start; gap: 20px; }
 .kachel--doener .kachel__text { max-width: 26ch; }
-.kachel--teller img { right: -6%; bottom: -9%; width: 88%; height: auto; }
-.kachel--lahmacun img { width: 96%; height: auto; right: -16%; bottom: -26%; }
-.kachel--duerum img { left: 0; bottom: -9%; width: 80%; height: auto; transform-origin: 0 60%; }
-.kachel--box img { width: 78%; height: auto; right: 2%; bottom: -11%; }
-.kachel--pizza img { height: 116%; width: auto; right: -9%; top: 9%; }
+.kachel--teller .essen { right: -6%; bottom: -9%; width: 88%; }
+.kachel--lahmacun .essen { width: 96%; right: -16%; bottom: -26%; }
+.kachel--duerum .essen { left: 0; bottom: -9%; width: 80%; transform-origin: 0 60%; }
+.kachel--box .essen { width: 78%; right: 2%; bottom: -11%; }
+.kachel--pizza .essen { width: 72%; right: -13%; top: 8%; }
 .kachel--pizza .kachel__zeile { justify-content: flex-start; gap: 20px; }
 .kachel--pizza .kachel__text { max-width: 20ch; }
 .kachel--7 h3 { font-size: clamp(1.7rem, 3.5vw, 3.2rem); }
@@ -207,15 +238,22 @@ button, input { font: inherit; color: inherit; }
 .kachel--veg h3 { font-size: clamp(2rem, 3.4vw, 3.2rem); max-width: 10ch; }
 .kachel--veg .kachel__text { max-width: 40ch; margin: 0 0 14px; font-size: 1.0625rem; }
 
-/* ---------- Pom Döner ---------- */
-.pom { --t: var(--auf-a); --g: #fff; position: relative; overflow: hidden; background: var(--a); color: var(--auf-a); }
-.pom .wrap { display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; min-height: clamp(560px, 54vw, 780px); padding-block: var(--space); }
-.pom__bild { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; display: flex; align-items: center; }
-.pom__bild img { width: 97%; height: auto; max-height: 108%; object-fit: contain; object-position: 0 50%; filter: drop-shadow(0 30px 26px rgba(110, 24, 0, .42)); }
+/* ---------- Pom Döner: die Pommes fallen wirklich rein ---------- */
+.pom { --t: #fff; --g: #111; position: relative; overflow: hidden; background: var(--w-pom); color: #fff; }
+.pom .wrap { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; min-height: clamp(600px, 58vw, 860px); padding-block: var(--space); }
+.pom__bild { position: absolute; z-index: 1; left: 0; bottom: -3%; width: 47%; }
+.pom__bild > img:first-child { width: 100%; height: auto; filter: drop-shadow(0 30px 26px rgba(20, 6, 80, .5)); }
+.pommes { position: absolute; left: var(--x); top: var(--y); width: var(--b); rotate: var(--r); filter: drop-shadow(0 10px 8px rgba(60, 30, 0, .4)); }
+.js .pommes { translate: 0 -150vh; rotate: calc(var(--r) - 260deg); }
+.js .pom.faellt .pommes { translate: 0 0; rotate: var(--r); transition: translate 1.05s cubic-bezier(.3, 0, .55, 1.0) var(--d), rotate 1.05s ease-out var(--d); animation: hopser .34s ease-out calc(var(--d) + 1.02s) 1; }
+@keyframes hopser { 45% { translate: 0 -16px; } }
+.pom.faellt .pom__bild > img:first-child { animation: ruckler .3s ease-out 1.15s 4; }
+@keyframes ruckler { 40% { translate: 0 5px; } }
 .pom__text { grid-column: 2; display: grid; justify-items: start; gap: 24px; padding-left: clamp(0px, 3vw, 48px); }
-.pom h2 { font-size: clamp(2.5rem, 5.4vw, 5.2rem); line-height: .98; letter-spacing: -.045em; }
-.pom h2 em { font-style: normal; color: #fff; }
+.pom h2 { font-size: clamp(2.5rem, 5.6vw, 5.6rem); line-height: .97; letter-spacing: -.05em; font-weight: 850; }
+.pom h2 em { font-style: normal; color: var(--w-duerum); }
 .pom p { font-size: clamp(1.0625rem, 1.3vw, 1.25rem); max-width: 46ch; }
+.pom .btn--hell:hover { opacity: 1; background: var(--w-duerum); }
 
 /* ---------- Karte auf der Startseite ---------- */
 .tafel { padding: var(--space) 0; }
@@ -228,10 +266,14 @@ button, input { font: inherit; color: inherit; }
 .suche .btn { min-height: 48px; padding: 0 20px; font-size: 1rem; }
 .sorten { columns: 3; column-gap: clamp(28px, 4.4vw, 72px); }
 .sorten li { break-inside: avoid; }
-.sorte { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 17px 0; border-bottom: 1px solid var(--l); transition: color .2s, padding .3s var(--ease); }
+.sorte { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 17px 0; border-bottom: 1px solid var(--l); }
 .sorte b { font-weight: 700; font-size: clamp(1.3rem, 1.7vw, 1.6rem); letter-spacing: -.03em; line-height: 1.15; }
 .sorte span { color: var(--t2); font-variant-numeric: tabular-nums; white-space: nowrap; transition: color .2s; }
-.sorte:hover { border-color: var(--a); padding-left: 10px; }
+.sorte { position: relative; isolation: isolate; }
+.sorte::before { content: ""; position: absolute; z-index: -1; inset: 0 -14px; border-radius: 10px; background: var(--s); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .28s var(--ease); }
+.sorten li:nth-child(5n+1) { --s: var(--w-doener); } .sorten li:nth-child(5n+2) { --s: var(--w-box); } .sorten li:nth-child(5n+3) { --s: var(--w-duerum); } .sorten li:nth-child(5n+4) { --s: var(--w-lahmacun); } .sorten li:nth-child(5n+5) { --s: var(--w-veg); }
+.sorte:hover::before { transform: none; }
+.sorte:hover { border-color: transparent; }
 .sorte:hover span { color: var(--t); }
 .tafel__unten { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px 48px; margin-top: clamp(28px, 3.4vw, 48px); }
 .tafel__unten .text { font-size: 1rem; max-width: 72ch; }
@@ -327,7 +369,7 @@ html:has(.page-karte) { scroll-padding-top: 0; } /* Abstand regelt .kat selbst, 
 .kat { scroll-margin-top: calc(var(--nav-h) + 74px); display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 24px clamp(36px, 5.5vw, 92px); padding: clamp(40px, 5vw, 72px) 0; border-bottom: 1px solid var(--l); }
 .kat:last-of-type { border-bottom: 0; }
 .kat__head { align-self: start; position: sticky; top: calc(var(--nav-h) + 98px); }
-.kat__bild { position: relative; overflow: hidden; background: var(--kachel); height: 190px; margin-bottom: 20px; border-radius: var(--r); }
+.kat__bild { position: relative; overflow: hidden; height: 190px; margin-bottom: 20px; border-radius: var(--r); }
 .kat__bild img { position: absolute; max-width: none; filter: drop-shadow(0 10px 10px var(--schatten)); }
 .kat__bild--doener img { right: 0; top: -4%; height: 132%; width: auto; }
 .kat__bild--box img { right: 12%; top: 5%; height: 118%; width: auto; }
@@ -472,7 +514,8 @@ html.is-open-now .spit__drop { animation: spit-drop 2.6s ease-in infinite; }
   .kachel, .kachel--7, .kachel--5 { grid-column: span 6; }
   .kachel--doener, .kachel--pizza, .kachel--veg { grid-column: span 12; }
   .kacheln { grid-auto-rows: auto; }
-  .kachel--pizza img { height: auto; width: 62%; top: 7%; }
+  .kachel--pizza .essen { width: 60%; right: -8%; top: 7%; }
+  .kachel--doener .essen { width: 44%; }
   .kachel { min-height: 440px; }
   .kachel--veg { min-height: 280px; }
   .kat__list { columns: 1; }
@@ -493,32 +536,31 @@ html.is-open-now .spit__drop { animation: spit-drop 2.6s ease-in infinite; }
   .menu-open .schnell { display: none; }
 
   .hero { min-height: 0; display: flex; flex-direction: column; }
-  .hero__buehne { position: relative; order: -1; width: 100%; bottom: auto; height: min(82vw, 39svh, 460px); margin-top: 4px; }
-  .hero__dish { justify-content: center; }
-  .hero__dish--teller { justify-content: flex-end; }
-  .hero__dish--teller img { width: auto; height: 104%; max-height: none; margin: 0 -5vw 0 0; }
-  .hero__dish--doener { justify-content: flex-end; }
-  .hero__dish--lahmacun img, .hero__dish--box img { width: auto; height: 100%; margin: 0; }
-  .hero__leiste { order: 0; }
-  .hero__inner { order: 1; display: block; padding-block: 24px 36px; }
-  .hero__text { gap: 16px; }
-  .hero h1 { font-size: clamp(2.6rem, 12vw, 4.6rem); }
-  .hero__actions { margin-top: 8px; }
+  .hero__buehne { position: relative; inset: auto; order: -1; height: clamp(300px, 47svh, 560px); }
+  .wort { font-size: var(--grm); }
+  .hero__dish--teller .essen { width: min(98vw, 47svh); right: -5vw; bottom: 1%; }
+  .hero__dish--doener .essen { width: min(60vw, 28svh); bottom: -4%; }
+  .hero__dish--lahmacun .essen { width: min(86vw, 41svh); right: 4vw; bottom: 0; }
+  .hero__dish--box .essen { width: min(84vw, 40svh); right: 6vw; bottom: 0; }
+  .hero__inner { order: 1; display: block; padding-block: 20px 34px; }
+  .hero__text { gap: 14px; max-width: none; }
+  .hero h1 { font-size: clamp(2.2rem, 9.4vw, 3.6rem); }
   .hero__tabs { grid-template-columns: repeat(4, 1fr) 44px; gap: 0 6px; border: 0; align-items: end; height: 58px; }
   .hero__tab { position: static; display: block; height: 100%; padding: 0; }
   .hero__tab::before { content: ""; display: block; height: 3px; margin-top: 46px; background: var(--l); }
   .hero__tab i { position: relative; top: -3px; left: auto; right: auto; display: block; }
   .hero__tab b, .hero__tab span { display: none; }
   .hero__tab[aria-pressed="true"] b, .hero__tab[aria-pressed="true"] span { display: block; position: absolute; top: 10px; font-size: 1.0625rem; }
+  .hero__tab b, .hero__tab span { pointer-events: none; }
   .hero__tab[aria-pressed="true"] b { left: var(--pad); }
   .hero__tab[aria-pressed="true"] span { right: calc(var(--pad) + 58px); }
   .hero__pause { align-self: center; justify-self: end; width: 44px; height: 44px; }
   .hero__leiste .wrap { position: relative; }
 
-  .pom .wrap { display: block; min-height: 0; padding-block: 0 56px; }
-  .pom__bild { position: relative; width: 100%; margin-left: calc(var(--pad) * -1); width: calc(100% + var(--pad)); padding-top: 40px; }
-  .pom__bild img { width: 88%; max-height: none; }
-  .pom__text { padding: 28px 0 0; gap: 18px; }
+  .pom { display: flex; flex-direction: column; }
+  .pom__bild { position: relative; order: 0; bottom: auto; width: min(94%, 560px); margin-top: 84px; }
+  .pom .wrap { order: 1; display: block; min-height: 0; padding-block: 30px 60px; }
+  .pom__text { padding: 0; gap: 18px; }
   .tafel__oben, .tafel__unten { grid-template-columns: minmax(0, 1fr); }
   .suche { width: 100%; }
   .sorten { columns: 2; }
@@ -542,15 +584,15 @@ html.is-open-now .spit__drop { animation: spit-drop 2.6s ease-in infinite; }
   .kachel--veg { min-height: 260px; }
   .kachel__text { max-width: 30ch; }
   .kachel--doener { min-height: 430px; }
-  .kachel--doener img { height: 72%; bottom: -5%; }
+  .kachel--doener .essen { width: 62%; bottom: -8%; }
   .kachel--doener .kachel__text { max-width: 24ch; }
   .kachel--teller { min-height: 392px; }
-  .kachel--teller img { width: 90%; right: -5%; bottom: -5%; }
-  .kachel--lahmacun img { width: 86%; right: -10%; bottom: -24%; }
+  .kachel--teller .essen { width: 90%; right: -5%; bottom: -5%; }
+  .kachel--lahmacun .essen { width: 86%; right: -10%; bottom: -24%; }
   .kachel--duerum { min-height: 392px; }
-  .kachel--duerum img { width: 72%; bottom: -5%; }
-  .kachel--box img { width: 66%; right: 4%; bottom: -10%; }
-  .kachel--pizza img { height: auto; width: 84%; top: auto; bottom: -26%; right: -12%; }
+  .kachel--duerum .essen { width: 72%; bottom: -5%; }
+  .kachel--box .essen { width: 66%; right: 4%; bottom: -10%; }
+  .kachel--pizza .essen { width: 84%; top: auto; bottom: -30%; right: -14%; }
   .kachel--pizza .kachel__text { max-width: 30ch; }
   .sorten { columns: 1; }
   .sorte { padding: 13px 0; }
@@ -573,5 +615,6 @@ html.is-open-now .spit__drop { animation: spit-drop 2.6s ease-in infinite; }
   @view-transition { navigation: none; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   .js .intro { display: none; }
+  .js .pommes { translate: none; rotate: var(--r); }
 }
 @media print { .nav, .schnell, .mobile-menu, .intro, .karte__tools { display: none !important; } }

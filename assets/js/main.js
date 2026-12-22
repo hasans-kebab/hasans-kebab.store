@@ -22,6 +22,7 @@
   const dishes = $$('.hero__dish', hero);
   const tabs = $$('.hero__tab', hero);
   const pause = $('.hero__pause', hero);
+  const farbe = $('meta[name="theme-color"]');
   let i = 0;
   const zeige = (n) => {
     i = (n + dishes.length) % dishes.length;
@@ -31,6 +32,9 @@
       if (k !== i) d.setAttribute('aria-hidden', 'true');
     });
     tabs.forEach((t, k) => t.setAttribute('aria-pressed', String(k === i)));
+    // Die Farbe des Gerichts färbt Kopfzeile, Bühne und (am Handy) die Browserleiste
+    document.body.dataset.welt = tabs[i].dataset.welt;
+    farbe.content = getComputedStyle(document.body).getPropertyValue('--w-' + tabs[i].dataset.welt).trim();
   };
   const anhalten = (an) => {
     hero.classList.toggle('pausiert', an);
@@ -54,6 +58,11 @@
   const sieht = (el, fn, rand = '0px') => new IntersectionObserver(([e]) => fn(e.isIntersecting), { rootMargin: rand }).observe(el);
   sieht(hero, (da) => hero.classList.toggle('ausserhalb', !da));
   $$('.spit').forEach((s) => sieht(s, (da) => s.classList.toggle('is-paused', !da), '100px'));
+
+  /* ---------- Pommes fallen in den Döner, sobald er im Bild ist ---------- */
+  const pom = $('.pom');
+  const pomIO = new IntersectionObserver(([e]) => { if (e.isIntersecting) { pom.classList.add('faellt'); pomIO.disconnect(); } }, { threshold: .45 });
+  pomIO.observe($('.pom__bild'));
 
   /* ---------- Film aus eigenen Fotos (lokal gehostet) ---------- */
   $$('video[data-video]').forEach((v) => {
