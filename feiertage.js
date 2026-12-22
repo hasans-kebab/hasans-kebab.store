@@ -654,8 +654,8 @@
     if (skript && skript.getAttribute('data-gruss') === 'aus') return;
     var text = grussVon(fest, heute);
     if (!text) return;
-    var schluessel = 'fd-gruss-' + fest + '-' + heute.getFullYear();
-    try { if (sessionStorage.getItem(schluessel)) return; sessionStorage.setItem(schluessel, '1'); } catch (e) { /* privat */ }
+    // Nur beim Reinkommen zeigen, nicht beim Weiterklicken (es wird nichts gespeichert, siehe Datenschutz)
+    if (document.referrer && document.referrer.indexOf(location.origin) === 0) return;
     var akz = AKZENT[fest];
     var box = document.createElement('div');
     box.className = 'fd-gruss'; box.setAttribute('role', 'status');
