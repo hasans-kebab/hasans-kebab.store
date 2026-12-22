@@ -34,13 +34,6 @@
     }
   };
 
-  /* ---------- Fortschrittsbalken ---------- */
-  const progress = $('.progress');
-  const updateProgress = (y) => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    progress.style.transform = `scaleX(${max > 0 ? (y / max).toFixed(4) : 0})`;
-  };
-
   let ticking = false;
   const onScroll = () => {
     if (ticking) return;
@@ -48,7 +41,6 @@
     requestAnimationFrame(() => {
       const y = scrollY;
       updateNav(y);
-      updateProgress(y);
       ticking = false;
     });
   };
@@ -65,7 +57,7 @@
       }
     });
   }, { rootMargin: '0px 0px -12% 0px', threshold: 0.05 });
-  $$('[data-reveal], .footer__big').forEach((el) => revealObserver.observe(el));
+  $$('[data-reveal]').forEach((el) => revealObserver.observe(el));
 
   /* ---------- Live-Status: geöffnet / geschlossen (täglich 11–22 Uhr, Zeitzone Europe/Berlin) ----------
      Setzt außerdem html.is-open-now – daran hängt, ob sich der Döner-Spieß dreht (siehe CSS). */

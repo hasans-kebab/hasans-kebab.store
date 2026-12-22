@@ -95,8 +95,9 @@
   };
   search.addEventListener('input', runSearch);
 
-  /* ---------- Suche per Link vorbelegen, z. B. speisekarte.html?suche=vegetarisch ---------- */
-  const preset = new URLSearchParams(location.search).get('suche');
+  /* ---------- Suche per Link vorbelegen, z. B. speisekarte.html#suche=vegetarisch ---------- */
+  let preset = '';
+  try { if (location.hash.startsWith('#suche=')) preset = decodeURIComponent(location.hash.slice(7)); } catch { /* kaputter Link */ }
   if (preset) {
     search.value = preset;
     requestAnimationFrame(runSearch);
@@ -118,6 +119,7 @@
   const fromHash = () => {
     const target = location.hash && document.getElementById(location.hash.slice(1));
     if (target && target.classList.contains('kat')) {
+      if (search.value) { search.value = ''; runSearch(); }
       target.classList.add('is-in');
       target.scrollIntoView({ block: 'start' });
       setActive(target.id);
