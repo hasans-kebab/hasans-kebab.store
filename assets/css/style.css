@@ -313,6 +313,7 @@ button, input { font: inherit; color: inherit; }
 .dish__link { position: absolute; inset: 0; z-index: 1; }
 .dish--feature { grid-column: span 2; grid-row: span 2; }
 .dish--feature .dish__img { aspect-ratio: auto; flex: 1; min-height: 360px; }
+.dish--feature .dish__body { flex: none; } /* der übrige Platz gehört dem Foto */
 .dish--feature .dish__name { font-size: clamp(2.2rem, 4vw, 3.4rem); }
 .dish--feature .dish__price { font-size: 1.6rem; }
 .dish--veg { grid-column: span 2; background: var(--ink); color: var(--muted-light); justify-content: center; padding: clamp(24px, 3vw, 36px); gap: 14px; }
